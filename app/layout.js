@@ -21,7 +21,7 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }) {
-  const loggedIn = true;
+  const loggedIn = false;
 
   return (
     <html lang="en">
