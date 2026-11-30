@@ -1,6 +1,12 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse } from "next/server";
 
+const protectedRoutes = [
+  "/dashboard",
+  "/library",
+  "/settings",
+];
+
 export async function proxy(request) {
   let supabaseResponse = NextResponse.next({
     request,
@@ -31,7 +37,24 @@ export async function proxy(request) {
     }
   );
 
-   await supabase.auth.getUser();
+  const result = await supabase.auth.getUser();
+
+  const user = result.data.user;
+  const error = result.error;
+
+  const isProtected = protectedRoutes.some((route) => request.nextUrl.pathname === route || request.nextUrl.pathname.startsWith(`${route}/`));
+
+  if (!user && isProtected) {
+    return NextResponse.redirect(new URL("/login", request.url))
+  }
+  
+  if (user && (request.nextUrl.pathname === "/login" || request.nextUrl.pathname === "/signup")) {
+    return NextResponse.redirect(new URL("/", request.url));
+  }
+
+  if (user && request.nextUrl.pathname === "/") {
+    return NextResponse.redirect(new URL("/dashboard", request.url))
+  }
 
   return supabaseResponse;
 }
