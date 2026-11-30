@@ -7,7 +7,7 @@ const protectedRoutes = [
   "/settings",
 ];
 
-export async function proxy(request) {
+export async function updateSession(request) {
   let supabaseResponse = NextResponse.next({
     request,
   });
@@ -58,9 +58,3 @@ export async function proxy(request) {
 
   return supabaseResponse;
 }
-
-export const config = {
-  matcher: [
-    "/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
-  ],
-};
