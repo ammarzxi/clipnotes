@@ -1,7 +1,26 @@
-
+"use client"
 import { Plus } from "lucide-react";
+import ImportVideo from "./ImportVideo";
+import VideoPreview from "./PreviewVideo";
+import { getVideoMetadata, importVideo } from "@/app/dashboard/actions";
+import { useState } from "react";
 
 export default function WelcomeSection() {
+    const [metadata, setMetadata] = useState(null);
+    const [loading, setLoading] = useState(false);
+
+    function onCancel() {
+        setMetadata(null);
+    }
+    async function onConfirm() {
+        try {
+            const video = await importVideo(metadata);
+            console.log(video)
+        } catch (error) {
+            console.log(error)
+        }
+    }
+
     return (
         <section className="w-full px-8 py-10 border-b border-[var(--border)]">
             <div className="grid md:grid-cols-2 gap-10 items-center">
@@ -14,17 +33,16 @@ export default function WelcomeSection() {
                         Pick up where you left off or add a new video to your library.
                     </p>
 
-                    <button className="flex items-center gap-2 mt-6 w-fit bg-[var(--foreground)] text-[var(--background)] px-5 py-3 rounded-lg text-sm font-semibold hover:opacity-85 transition">
+                    {/* <button className="flex items-center gap-2 mt-6 w-fit bg-[var(--foreground)] text-[var(--background)] px-5 py-3 rounded-lg text-sm font-semibold hover:opacity-85 transition">
                         <Plus size={17} />
                         Import video
-                    </button>
+                    </button> */}
+                    <div className="mt-4">
+                        <ImportVideo setMetadata={setMetadata} setLoading={setLoading} loading={loading} />
+                    </div>
                 </div>
 
-                <div className="w-full aspect-video bg-[var(--glass)] border border-[var(--border)] rounded-xl flex items-center justify-center">
-                    <p className="text-sm text-[var(--muted)]">
-                        Placeholder
-                    </p>
-                </div>
+                <VideoPreview metadata={metadata} onCancel={onCancel} onConfirm={onConfirm} loading={loading} />
             </div>
         </section>
     );
