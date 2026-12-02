@@ -15,9 +15,10 @@ export default function WelcomeSection() {
     async function onConfirm() {
         try {
             const video = await importVideo(metadata);
-            console.log(video)
         } catch (error) {
             console.log(error)
+        } finally {
+            setLoading(false)
         }
     }
 
