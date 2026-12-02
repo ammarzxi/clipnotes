@@ -1,3 +1,8 @@
+"use server";
+
+import { createClient } from "../lib/server";
+import { parseDuration } from "./utils";
+
 // USER STATS
 
 export async function getVideoCount(supabase, userId) {
@@ -114,5 +119,58 @@ export async function getRecentHistory(supabase, userId) {
 
     if (error) throw error;
 
+    return data;
+}
+
+export async function getVideoMetadata(videoId) {
+    const api = process.env.YOUTUBE_API_KEY;
+    const url = new URL("https://www.googleapis.com/youtube/v3/videos");
+
+    url.searchParams.set("part", "snippet,contentDetails");
+    url.searchParams.set("id", videoId);
+    url.searchParams.set("key", api);
+
+    const response = await fetch(url);
+
+    if (!response.ok) {
+        throw new Error("Failed to fetch video metadata.");
+    }
+
+    const data = await response.json();
+
+    if (!data.items || data.items.length === 0) {
+        throw new Error("Video not found.");
+    }
+
+    const video = data.items[0];
+
+    return {
+        youtube_id: video.id,
+        title: video.snippet.title,
+        description: video.snippet.description,
+        thumbnail_url: video.snippet.thumbnails.high?.url ||
+            video.snippet.thumbnails.default?.url,
+        channel_title: video.snippet.channelTitle,
+        duration_seconds: video.contentDetails.duration,
+    };
+}
+
+export async function importVideo(metadata) {
+    const supabase = await createClient();
+    const { data: { user } } = await supabase.auth.getUser();
+    
+    if (!user) throw new Error("You must be logged in to import videos.");
+    
+    const { data, error } = await supabase.from("videos").insert({
+    user_id: user.id,
+    youtube_id: metadata.youtube_id,
+    title: metadata.title,
+    description: metadata.description,
+    thumbnail_url: metadata.thumbnail_url,
+    channel_title: metadata.channel_title,
+    duration_seconds: parseDuration(metadata.duration_seconds),
+    }).select().single();
+
+    if (error) throw error;
     return data;
 }
