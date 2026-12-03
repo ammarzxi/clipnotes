@@ -1,8 +1,16 @@
+"use client"
 
 import Image from "next/image";
 import { MoreHorizontal } from "lucide-react";
+import SearchBar from "./SearchBar";
+import FilterTabs from "./FilerTabs";
+import { useState } from "react";
+import { filteredItems } from "@/app/library/utils";
 
-export default function VideosGrid({ videos = [] }) {
+export default function VideosGrid({ videos = []}) {
+    const [search, setSearch] = useState("")
+    const [tab, setTab] = useState("All")
+    const filteredVideos = filteredItems(search, tab, videos);
     return (
         <section className="w-full px-8 py-10">
             <div className="max-w-7xl mx-auto">
@@ -15,8 +23,20 @@ export default function VideosGrid({ videos = [] }) {
                     </p>
                 </div>
 
+                <div className="space-y-4 mb-7">
+                    <SearchBar
+                        value={search}
+                        onChange={setSearch}
+                    />
+
+                    <FilterTabs
+                        activeTab={tab}
+                        onChange={setTab}
+                    />
+                </div>
+
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-                    {videos.map((video) => (
+                    {filteredVideos.map((video) => (
                         <div key={video.id} className="group min-w-0">
                             <div className="relative aspect-video overflow-hidden rounded-xl bg-[var(--glass)] border border-[var(--border)]">
                                 <img
