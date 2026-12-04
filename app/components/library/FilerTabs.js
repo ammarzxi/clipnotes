@@ -1,7 +1,7 @@
 
 "use client";
 
-const tabs = ["All", "Recent", "Oldest", "Recently Updated"];
+const tabs = ["All", "Recent", "Oldest", "Recently Updated", "Collections"];
 
 export default function FilterTabs({ activeTab, onChange }) {
     return (
