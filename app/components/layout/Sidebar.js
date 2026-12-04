@@ -14,12 +14,14 @@ import {
   PanelLeftOpen,
   Menu,
   X,
+  Play,
 } from "lucide-react";
 
 const links = [
   { name: "Home", href: "/", icon: House },
   { name: "Library", href: "/library", icon: Library },
   { name: "Search", href: "/search", icon: Search },
+  { name: "Watch", href: "/watch", icon: Play },
   { name: "History", href: "/history", icon: Clock },
   { name: "Collections", href: "/collections", icon: Layers },
   { name: "Flashcards", href: "/flashcards", icon: Layers2 },
