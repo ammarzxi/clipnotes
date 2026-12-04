@@ -6,13 +6,13 @@ import { Video } from "lucide-react";
 import ImportVideo from "../dashboard/ImportVideo";
 import VideoPreview from "../dashboard/PreviewVideo";
 import { importVideo } from "@/app/dashboard/actions";
-import completeImport from "@/app/library/utils";
+import useLibraryActions from "@/app/library/utils";
 
 
 export default function WelcomeSection({ videoCount }) {
     const [metadata, setMetadata] = useState(null);
     const [loading, setLoading] = useState(false);
-    const refresh = completeImport();
+    const refresh = useLibraryActions();
     function onCancel() {
         setMetadata(null);
     }
