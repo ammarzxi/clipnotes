@@ -1,5 +1,5 @@
 export async function getAllVideos(supabase, userId) {
-    const { data, error } = await supabase.from("videos").select("id, title, thumbnail_url, channel_title, created_at").eq("user_id", userId).order("created_at", { ascending: false });
+    const { data, error } = await supabase.from("videos").select("id, title, thumbnail_url, channel_title, created_at, updated_at").eq("user_id", userId).order("created_at", { ascending: false });
 
     if (error) return error;
 
