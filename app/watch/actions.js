@@ -56,3 +56,59 @@ export async function updateWatchHistory(videoId, currentTime, isCompleted) {
 
     if (error) throw error;
 }
+
+export async function getContinueWatching(supabase, userId) {
+    const { data, error } = await supabase.from("watch_history").select(`last_watched_at, last_position_seconds, is_completed, videos (
+                id,
+                title,
+                thumbnail_url,
+                channel_title,
+                duration_seconds
+            )`).eq("user_id", userId).eq("is_completed", false).order("last_watched_at", { ascending: false }).limit(6);
+
+    if (error) throw error;
+
+    return data.filter((item) => item.videos).map((item => ({
+        ...item.videos,
+        last_watched_at: item.last_watched_at,
+        last_position_seconds: item.last_position_seconds,
+        is_completed: item.is_completed
+    })))
+}
+
+export async function updateSummaries(summary, videoId) {
+    const supabase = await createClient();
+
+    const { data: { user } } = await supabase.auth.getUser();
+
+    if (!user) return;
+
+    const { error } = await supabase.from("summaries").upsert({
+        summary: summary,
+        video_id: videoId,
+        updated_at: new Date().toISOString(),
+    }, {
+        onConflict: "video_id"
+    });
+
+    if (error) throw error;
+};
+
+export async function updateNotes(content, timestamp, videoId) {
+    const supabase = await createClient();
+
+    const { data: { user } } = await supabase.auth.getUser();
+
+    if (!user) return;
+
+    const { error } = await supabase.from("notes").upsert({
+        content: content,
+        video_id: videoId,
+        timestamp_seconds: timestamp,
+        updated_at: new Date().toISOString(),
+    }, {
+        onConflict: "video_id"
+    })
+
+    if (error) throw error;
+};
