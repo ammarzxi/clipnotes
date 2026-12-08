@@ -11,10 +11,15 @@
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.119.2",
+    "fast-xml-parser": "^5.12.1",
+    "groq-sdk": "^1.6.0",
     "lucide-react": "^1.78.0",
     "next": "16.4.6",
     "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "react-dom": "19.3.0",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1",
+    "youtubei.js": "^18.3.0"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
