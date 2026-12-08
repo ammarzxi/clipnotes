@@ -4,10 +4,17 @@
 import { useEffect, useRef } from "react";
 import { updateWatchHistory } from "@/app/watch/actions";
 
-export default function YouTubePlayer({ youtubeId, videoId, lastPositionSeconds = 0, isCompleted = false }) {
+export default function YouTubePlayer({
+    youtubeId,
+    videoId,
+    lastPositionSeconds = 0,
+    isCompleted = false,
+    onTimeUpdate
+}) {
     const playerRef = useRef(null);
     const containerRef = useRef(null);
     const intervalRef = useRef(null);
+    const timeIntervalRef = useRef(null);
 
     useEffect(() => {
         let player;
@@ -36,6 +43,23 @@ export default function YouTubePlayer({ youtubeId, videoId, lastPositionSeconds 
             }, 10000);
         }
 
+        function stopTimeTracking() {
+            clearInterval(timeIntervalRef.current);
+            timeIntervalRef.current = null;
+        }
+
+        function startTimeTracking() {
+            stopTimeTracking();
+
+            timeIntervalRef.current = setInterval(() => {
+                if (!playerRef.current) return;
+
+                onTimeUpdate?.(
+                    Math.floor(playerRef.current.getCurrentTime())
+                );
+            }, 500);
+        }
+
         function loadPlayer() {
             if (cancelled || !containerRef.current) return;
 
@@ -51,21 +75,36 @@ export default function YouTubePlayer({ youtubeId, videoId, lastPositionSeconds 
                         if (lastPositionSeconds > 0 && !isCompleted) {
                             event.target.seekTo(lastPositionSeconds, true);
                         }
+
+                        onTimeUpdate?.(
+                            Math.floor(event.target.getCurrentTime())
+                        );
                     },
                     onStateChange: (event) => {
                         if (event.data === window.YT.PlayerState.PLAYING) {
                             saveProgress();
                             startProgressTracking();
+                            startTimeTracking();
                         }
 
                         if (event.data === window.YT.PlayerState.PAUSED) {
                             stopProgressTracking();
+                            stopTimeTracking();
                             saveProgress();
+
+                            onTimeUpdate?.(
+                                Math.floor(event.target.getCurrentTime())
+                            );
                         }
 
                         if (event.data === window.YT.PlayerState.ENDED) {
                             stopProgressTracking();
+                            stopTimeTracking();
                             saveProgress(true);
+
+                            onTimeUpdate?.(
+                                Math.floor(event.target.getCurrentTime())
+                            );
                         }
                     }
                 }
@@ -98,13 +137,14 @@ export default function YouTubePlayer({ youtubeId, videoId, lastPositionSeconds 
         return () => {
             cancelled = true;
             stopProgressTracking();
+            stopTimeTracking();
             player?.destroy();
             playerRef.current = null;
         };
     }, [youtubeId, videoId]);
 
     return (
-        <div className="w-full max-w-2xl aspect-video overflow-hidden rounded-xl">
+        <div className="w-full aspect-video overflow-hidden rounded-xl">
             <div ref={containerRef} className="w-full h-full" />
         </div>
     );
