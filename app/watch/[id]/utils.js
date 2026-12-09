@@ -21,13 +21,13 @@ export async function getWatchHistory(supabase, videoId, userId) {
 }
 
 export async function getSummary(supabase, videoId) {
-    const { content, error } = await supabase
+    const { data, error } = await supabase
         .from("summaries")
-        .select("content")
+        .select("summary")
         .eq("video_id", videoId)
         .maybeSingle();
 
-    return { content, error };
+    return { data, error };
 }
 
 export async function getNote(supabase, videoId) {
