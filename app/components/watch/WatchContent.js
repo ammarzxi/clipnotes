@@ -6,11 +6,9 @@ import SummaryPanel from "@/app/components/watch/SummaryPanel";
 import NoteInput from "@/app/components/watch/NoteInput";
 import CurrentNotes from "./CurrentNotes";
 
-export default function WatchContent({ video, watchHistory, summary, note, notes }) {
-    const [currentTime, setCurrentTime] = useState(
-        note?.timestamp_seconds ?? 0
-    );
-
+export default function WatchContent({ video, watchHistory, summary, notes }) {
+    const [currentTime, setCurrentTime] = useState(0);
+    const [selectedNote, setSelectedNote] = useState(null);
     return (
         <div className="flex flex-col gap-4">
             <YouTubePlayer
@@ -25,17 +23,26 @@ export default function WatchContent({ video, watchHistory, summary, note, notes
                 <SummaryPanel
                     id={video.youtube_id}
                     videoId={video.id}
-                    initialSummary={summary?.content ?? null}
+                    initialSummary={summary?.summary ?? null}
                 />
 
                 <NoteInput
                     videoId={video.id}
-                    initialContent={note?.content ?? ""}
-                    initialTimestamp={currentTime}
+                    note={selectedNote}
+                    initialContent={selectedNote?.content ?? ""}
+                    initialTimestamp={
+                        selectedNote?.timestamp_seconds ?? currentTime
+                    }
+                    onCancel={() => setSelectedNote(null)}
+                    onSaved={() => setSelectedNote(null)}
                 />
             </div>
 
-            <CurrentNotes notes={notes ?? []} />
+            <CurrentNotes
+                notes={notes ?? []}
+                videoId={video.id}
+                onEdit={setSelectedNote}
+            />
         </div>
     );
 }
