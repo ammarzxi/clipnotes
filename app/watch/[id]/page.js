@@ -5,7 +5,6 @@ import {
     getVideo,
     getWatchHistory,
     getSummary,
-    getNote,
     getNotes
 } from "./utils";
 
@@ -21,13 +20,11 @@ export default async function WatchPage({ params }) {
         { data: video, error },
         { data: watchHistory },
         { data: summary },
-        { data: note },
         { data: notes },
     ] = await Promise.all([
         getVideo(supabase, id, user.id),
         getWatchHistory(supabase, id, user.id),
         getSummary(supabase, id),
-        getNote(supabase, id),
         getNotes(supabase, id),
     ]);
 
@@ -50,7 +47,6 @@ export default async function WatchPage({ params }) {
                     video={video}
                     watchHistory={watchHistory}
                     summary={summary}
-                    note={note}
                     notes={notes}
                 />
             </div>
