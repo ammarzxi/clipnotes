@@ -36,7 +36,27 @@ export async function updateNotes(content, timestamp, noteId, videoId) {
         content: content,
         timestamp_seconds: timestamp,
         updated_at: new Date().toISOString(),
-    }).eq("id", noteId);
+    }).eq("id", noteId).eq("video_id", videoId);
+
+    if (error) throw error;
+
+    revalidatePath(`/watch/${videoId}`);
+}
+
+export async function deleteNotes(noteId, videoId) {
+    const supabase = await createClient();
+
+    const { data: { user } } = await supabase.auth.getUser();
+
+    if (!user) {
+        redirect("/login");
+    }
+
+    const { error } = await supabase
+        .from("notes")
+        .delete()
+        .eq("id", noteId)
+        .eq("video_id", videoId);
 
     if (error) throw error;
 
