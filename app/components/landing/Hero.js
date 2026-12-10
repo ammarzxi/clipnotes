@@ -1,4 +1,3 @@
-
 import Link from "next/link";
 import { Play, ArrowRight } from "lucide-react";
 
@@ -6,7 +5,6 @@ export default function Hero() {
   return (
     <section className="w-full border-b border-[var(--border)]">
       <div className="w-full px-8 py-20 grid md:grid-cols-2 gap-12 items-center">
-
         <div>
           <h1 className="text-5xl md:text-6xl font-semibold tracking-tight leading-tight">
             Learn more from
@@ -14,8 +12,8 @@ export default function Hero() {
           </h1>
 
           <p className="text-[var(--muted)] mt-6 text-lg max-w-md">
-            Turn YouTube videos into organized notes, searchable knowledge
-            and flashcards.
+            Turn YouTube videos into organized notes, searchable knowledge and
+            flashcards.
           </p>
 
           <div className="flex items-center gap-6 mt-8">
@@ -39,7 +37,7 @@ export default function Hero() {
 
         <div className="bg-[var(--glass)] border border-[var(--border)] rounded-xl p-3">
           <div className="aspect-video bg-[var(--glass-hover)] rounded-lg flex items-center justify-center">
-              <p>Preview</p>
+            <p>Preview</p>
           </div>
         </div>
       </div>

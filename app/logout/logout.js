@@ -4,9 +4,9 @@ import { createClient } from "../lib/server";
 import { redirect } from "next/navigation";
 
 export async function logout() {
-    const supabase = await createClient();
+  const supabase = await createClient();
 
-    await supabase.auth.signOut();
+  await supabase.auth.signOut();
 
-    redirect("/login");
-};
+  redirect("/login");
+}

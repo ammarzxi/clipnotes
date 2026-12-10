@@ -1,4 +1,3 @@
-
 import { FileText, Search, Library, ArrowUpRight } from "lucide-react";
 
 export default function Features() {
@@ -11,7 +10,6 @@ export default function Features() {
       </div>
 
       <div className="flex flex-col xl:flex-row gap-4">
-
         <div className="flex items-center gap-4 flex-1 min-w-0 bg-[var(--glass)] border border-[var(--border)] rounded-xl p-4 xl:p-5 hover:bg-[var(--glass-hover)] transition">
           <FileText size={32} className="shrink-0" />
 
@@ -50,7 +48,6 @@ export default function Features() {
 
           <ArrowUpRight size={19} className="shrink-0 text-[var(--muted)]" />
         </div>
-
       </div>
     </section>
   );

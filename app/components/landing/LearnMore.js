@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -83,25 +82,23 @@ export default function LearnBeyondWatching() {
         <div className="border-l border-[var(--border)] pl-8">
           <div className="h-32 overflow-hidden">
             <div
-                className={`flex flex-col transition-transform duration-700 ${
-                  activeIndex === 0
-                   ? "translate-y-0"
-                     : activeIndex === 1
-                      ? "-translate-y-32"
-                       : activeIndex === 2
-                          ? "-translate-y-64"
-                          : "-translate-y-96"
-                }`}
-              >
+              className={`flex flex-col transition-transform duration-700 ${
+                activeIndex === 0
+                  ? "translate-y-0"
+                  : activeIndex === 1
+                    ? "-translate-y-32"
+                    : activeIndex === 2
+                      ? "-translate-y-64"
+                      : "-translate-y-96"
+              }`}
+            >
               {features.map((feature, index) => (
                 <button
                   key={index}
                   onClick={() => setActiveIndex(index)}
                   className="flex h-32 shrink-0 flex-col justify-center text-left"
                 >
-                  <h3 className="text-xl font-semibold">
-                    {feature.title}
-                  </h3>
+                  <h3 className="text-xl font-semibold">{feature.title}</h3>
 
                   <p className="mt-3 max-w-md text-sm leading-7 text-[var(--muted)]">
                     {feature.description}

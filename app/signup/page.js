@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import Link from "next/link";
 import { signup } from "./signup";
@@ -7,7 +7,6 @@ export default function Signup() {
   return (
     <section className="min-h-[75vh] flex items-center justify-center px-5 py-16">
       <div className="w-full max-w-md">
-
         <div className="mb-8 text-center">
           <h1 className="text-3xl font-semibold tracking-tight">
             Create an account
@@ -18,8 +17,10 @@ export default function Signup() {
           </p>
         </div>
 
-        <form action={signup} className="bg-[var(--glass)] border border-[var(--border)] rounded-2xl p-6 md:p-8 space-y-5">
-
+        <form
+          action={signup}
+          className="bg-[var(--glass)] border border-[var(--border)] rounded-2xl p-6 md:p-8 space-y-5"
+        >
           <div className="space-y-2">
             <label htmlFor="email" className="text-sm text-[var(--muted)]">
               Email
@@ -51,7 +52,10 @@ export default function Signup() {
           </div>
 
           <div className="space-y-2">
-            <label htmlFor="confirmPassword" className="text-sm text-[var(--muted)]">
+            <label
+              htmlFor="confirmPassword"
+              className="text-sm text-[var(--muted)]"
+            >
               Confirm password
             </label>
 
@@ -74,11 +78,13 @@ export default function Signup() {
 
           <p className="text-center text-sm text-[var(--muted)]">
             Already have an account?
-            <Link href="/login" className="text-[var(--foreground)] hover:underline">
+            <Link
+              href="/login"
+              className="text-[var(--foreground)] hover:underline"
+            >
               Sign in
             </Link>
           </p>
-
         </form>
       </div>
     </section>

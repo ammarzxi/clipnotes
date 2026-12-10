@@ -1,4 +1,3 @@
-
 import { Play, NotebookPen } from "lucide-react";
 
 export default function EndingMark() {

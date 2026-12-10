@@ -1,8 +1,8 @@
-import LandingHero from '@/app/components/landing/Hero.js'
-import LandingFeatures from '@/app/components/landing/Features.js'
-import LandingWorkspace from '@/app/components/landing/Workspace.js'
-import LandingProcess from '@/app/components/landing/Process.js'
-import LandingLearnMore from '@/app/components/landing/LearnMore.js'
+import LandingHero from "@/app/components/landing/Hero.js";
+import LandingFeatures from "@/app/components/landing/Features.js";
+import LandingWorkspace from "@/app/components/landing/Workspace.js";
+import LandingProcess from "@/app/components/landing/Process.js";
+import LandingLearnMore from "@/app/components/landing/LearnMore.js";
 
 export default function Landing() {
   return (
@@ -13,5 +13,5 @@ export default function Landing() {
       <LandingProcess />
       <LandingLearnMore />
     </>
-  )
+  );
 }

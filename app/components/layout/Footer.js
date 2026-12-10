@@ -1,4 +1,3 @@
-
 import Link from "next/link";
 import { Play } from "lucide-react";
 
@@ -17,8 +16,8 @@ export default function Footer() {
             </Link>
 
             <p className="mt-4 text-sm leading-6 text-white/45">
-              Turn videos into organized notes, searchable knowledge
-              and a better learning experience.
+              Turn videos into organized notes, searchable knowledge and a
+              better learning experience.
             </p>
           </div>
 
@@ -35,7 +34,10 @@ export default function Footer() {
                   Workspace
                 </Link>
 
-                <Link href="#how-it-works" className="transition hover:text-white">
+                <Link
+                  href="#how-it-works"
+                  className="transition hover:text-white"
+                >
                   How it works
                 </Link>
               </div>
@@ -56,7 +58,6 @@ export default function Footer() {
             </div>
           </div>
         </div>
-        
       </div>
 
       <div className="relative mt-8">
@@ -65,10 +66,19 @@ export default function Footer() {
           ClipNotes
         </h2>
       </div>
-        <div className="mt-12 pb-6 px-6 flex flex-col justify-between gap-3 border-white/10 pt-6 text-xs text-white/35 sm:flex-row">
-          <p>© {new Date().getFullYear()} ClipNotes. All rights reserved.</p>
-          <p>Built By <a className="underline pointer-cursor" href="https://github.com/ammarzxi" target="/blank">Ammar</a></p>
-        </div>
+      <div className="mt-12 pb-6 px-6 flex flex-col justify-between gap-3 border-white/10 pt-6 text-xs text-white/35 sm:flex-row">
+        <p>© {new Date().getFullYear()} ClipNotes. All rights reserved.</p>
+        <p>
+          Built By{" "}
+          <a
+            className="underline pointer-cursor"
+            href="https://github.com/ammarzxi"
+            target="/blank"
+          >
+            Ammar
+          </a>
+        </p>
+      </div>
     </footer>
   );
 }

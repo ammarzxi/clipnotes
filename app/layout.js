@@ -25,15 +25,13 @@ export const metadata = {
 export default async function RootLayout({ children }) {
   const supabase = await createClient();
   const result = await supabase.auth.getUser();
-  const user = result.data.user; 
+  const user = result.data.user;
 
   return (
     <html lang="en">
       <body className={`${geist.variable} ${newsreader.variable}`}>
         <div className="flex min-h-screen">
-          {
-            user && <Sidebar />
-          }
+          {user && <Sidebar />}
 
           <div className="min-w-0 flex-1">
             <Navbar />

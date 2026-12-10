@@ -1,4 +1,3 @@
-
 "use server";
 
 import { createClient } from "@/app/lib/server";
@@ -10,7 +9,7 @@ export async function signup(formData) {
   const confirmPassword = formData.get("confirmPassword");
 
   if (password !== confirmPassword) {
-    console.log("Password don't match!")
+    console.log("Password don't match!");
   }
 
   const supabase = await createClient();
@@ -21,7 +20,7 @@ export async function signup(formData) {
   });
 
   if (error) {
-    console.log(error)
+    console.log(error);
   }
 
   redirect("/login?message=check-email");

@@ -1,20 +1,20 @@
 export async function getSummary(parsedTranscript) {
-    const transcript = parsedTranscript.map(segment => segment.text).join(" ");
+  const transcript = parsedTranscript.map((segment) => segment.text).join(" ");
 
-    const response = await fetch(
-        "https://api.groq.com/openai/v1/chat/completions",
-        {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-                Authorization: `Bearer ${process.env.GROQ_API_KEY}`
-            },
-            body: JSON.stringify({
-                model: "openai/gpt-oss-120b",
-                messages: [
-                    {
-                        role: "system",
-                    content: `You are an expert video summarization assistant.
+  const response = await fetch(
+    "https://api.groq.com/openai/v1/chat/completions",
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${process.env.GROQ_API_KEY}`,
+      },
+      body: JSON.stringify({
+        model: "openai/gpt-oss-120b",
+        messages: [
+          {
+            role: "system",
+            content: `You are an expert video summarization assistant.
 
                     Your task is to understand the transcript and produce an accurate, useful summary of the video.
 
@@ -53,23 +53,23 @@ export async function getSummary(parsedTranscript) {
                     - Do not introduce new information in the conclusion.
 
                     4. ## Conclusion
-                     End with a short, meaningful paragraph that brings together the video's main subject and most important takeaway. Avoid simply repeating the overview or listing the key takeaways again.`
-                    },
-                    {
-                        role: "user",
-                        content: `Summarize this video transcript:\n\n${transcript}`
-                    }
-                ],
-                max_completion_tokens: 1500
-            })
-        }
-    );
+                     End with a short, meaningful paragraph that brings together the video's main subject and most important takeaway. Avoid simply repeating the overview or listing the key takeaways again.`,
+          },
+          {
+            role: "user",
+            content: `Summarize this video transcript:\n\n${transcript}`,
+          },
+        ],
+        max_completion_tokens: 1500,
+      }),
+    },
+  );
 
-    if (!response.ok) {
-        throw new Error("Failed to generate summary");
-    }
+  if (!response.ok) {
+    throw new Error("Failed to generate summary");
+  }
 
-    const result = await response.json();
+  const result = await response.json();
 
-    return result.choices[0].message.content;
+  return result.choices[0].message.content;
 }

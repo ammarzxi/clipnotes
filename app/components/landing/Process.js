@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -17,38 +16,38 @@ export default function HowItWorks() {
 
   useEffect(() => {
     const interval = setInterval(() => {
-     setStep((current) => {
-       if (current === steps.length - 1) {
-        return 0;
-      }
+      setStep((current) => {
+        if (current === steps.length - 1) {
+          return 0;
+        }
 
-     return current + 1;
-    });
-  }, 2500);
+        return current + 1;
+      });
+    }, 2500);
 
     return () => clearInterval(interval);
   }, []);
 
- const steps = [
-  {
-    number: "01",
-    title: "Import a video",
-    description: "Paste a YouTube link to get started.",
-    status: "Importing",
-  },
-  {
-    number: "02",
-    title: "Generate notes",
-    description: "Turn video content into structured notes.",
-    status: "Generating",
-  },
-  {
-    number: "03",
-    title: "Start learning",
-    description: "Review your notes and revisit key moments.",
-    status: "Ready",
-  },
-];
+  const steps = [
+    {
+      number: "01",
+      title: "Import a video",
+      description: "Paste a YouTube link to get started.",
+      status: "Importing",
+    },
+    {
+      number: "02",
+      title: "Generate notes",
+      description: "Turn video content into structured notes.",
+      status: "Generating",
+    },
+    {
+      number: "03",
+      title: "Start learning",
+      description: "Review your notes and revisit key moments.",
+      status: "Ready",
+    },
+  ];
 
   return (
     <section className="w-full px-8 py-20 border-y border-[var(--border)]">
@@ -58,7 +57,8 @@ export default function HowItWorks() {
         </h2>
 
         <p className="text-[var(--muted)] mt-4">
-          Turn any YouTube video into organized learning material in three simple steps.
+          Turn any YouTube video into organized learning material in three
+          simple steps.
         </p>
       </div>
 
@@ -142,7 +142,6 @@ export default function HowItWorks() {
             )}
           </div>
         </div>
-
       </div>
     </section>
   );

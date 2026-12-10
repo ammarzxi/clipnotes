@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useEffect } from "react";
@@ -32,13 +31,13 @@ export default function Sidebar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-  const openSidebar = () => setMobileOpen(true);
+    const openSidebar = () => setMobileOpen(true);
 
-  window.addEventListener("open-sidebar", openSidebar);
+    window.addEventListener("open-sidebar", openSidebar);
 
-  return () => {
-    window.removeEventListener("open-sidebar", openSidebar);
-  };
+    return () => {
+      window.removeEventListener("open-sidebar", openSidebar);
+    };
   }, []);
 
   return (
@@ -68,9 +67,7 @@ export default function Sidebar() {
         `}
       >
         <div className="flex items-center justify-between mb-8">
-          {!collapsed && (
-            <span className="font-bold text-xl">ClipNotes</span>
-          )}
+          {!collapsed && <span className="font-bold text-xl">ClipNotes</span>}
 
           <div className="flex items-center gap-2">
             <button
@@ -108,7 +105,9 @@ export default function Sidebar() {
               >
                 <Icon size={21} />
 
-                <span className={collapsed ? "md:text-[10px] text-sm" : "text-sm"}>
+                <span
+                  className={collapsed ? "md:text-[10px] text-sm" : "text-sm"}
+                >
                   {link.name}
                 </span>
               </Link>

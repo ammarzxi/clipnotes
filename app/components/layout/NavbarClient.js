@@ -1,4 +1,3 @@
-
 "use client";
 
 import Link from "next/link";
@@ -11,7 +10,6 @@ export default function NavbarClient({ user }) {
   return (
     <nav className="sticky top-0 z-30 border-b border-white/10 bg-[#090a0d]/50 backdrop-blur-xl">
       <div className="w-full mx-auto px-5 md:px-8 py-4 flex items-center justify-between gap-4">
-
         {searchOpen ? (
           <div className="flex items-center gap-3 w-full md:hidden">
             <Search size={20} className="text-white/50 shrink-0" />
@@ -30,15 +28,16 @@ export default function NavbarClient({ user }) {
         ) : (
           <>
             <div className="flex items-center gap-3">
-              {
-                user &&
+              {user && (
                 <button
-                  onClick={() => window.dispatchEvent(new Event("open-sidebar"))}
+                  onClick={() =>
+                    window.dispatchEvent(new Event("open-sidebar"))
+                  }
                   className="md:hidden p-2 -ml-2 text-white/70 hover:text-white"
                 >
                   <Menu size={21} />
                 </button>
-              }
+              )}
 
               <Link href="/" className="flex items-center gap-x-2">
                 <div className="bg-white text-black p-2 rounded-lg">
@@ -91,7 +90,6 @@ export default function NavbarClient({ user }) {
             </div>
           </>
         )}
-
       </div>
     </nav>
   );

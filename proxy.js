@@ -5,14 +5,14 @@ export async function proxy(request) {
 }
 
 export const config = {
-    matcher: [
-        "/",
-        "/login",
-        "/signup",
-        "/dashboard/:path*",
-        "/library/:path*",
-        "/settings/:path*",
-        "/search/:path*",
-        "/watch/:path*"
-    ],
+  matcher: [
+    "/",
+    "/login",
+    "/signup",
+    "/dashboard/:path*",
+    "/library/:path*",
+    "/settings/:path*",
+    "/search/:path*",
+    "/watch/:path*",
+  ],
 };

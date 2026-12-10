@@ -1,4 +1,3 @@
-
 import Link from "next/link";
 import { login } from "./login";
 
@@ -6,7 +5,6 @@ export default function Login() {
   return (
     <section className="min-h-[75vh] flex items-center justify-center px-5 py-16">
       <div className="w-full max-w-md">
-
         <div className="mb-8 text-center">
           <h1 className="text-3xl font-semibold tracking-tight">
             Welcome back
@@ -17,8 +15,10 @@ export default function Login() {
           </p>
         </div>
 
-        <form action={login} className="bg-[var(--glass)] border border-[var(--border)] rounded-2xl p-6 md:p-8 space-y-5">
-
+        <form
+          action={login}
+          className="bg-[var(--glass)] border border-[var(--border)] rounded-2xl p-6 md:p-8 space-y-5"
+        >
           <div className="space-y-2">
             <label htmlFor="email" className="text-sm text-[var(--muted)]">
               Email
@@ -65,7 +65,6 @@ export default function Login() {
               Create one
             </Link>
           </p>
-
         </form>
       </div>
     </section>
