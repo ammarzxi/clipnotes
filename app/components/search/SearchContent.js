@@ -67,21 +67,27 @@ export default function SearchContent() {
           <p className="text-xs text-[var(--muted)] mb-5">Searching...</p>
         )}
 
-        {hasSearched && !loading && !hasResults ? (
-          <div className="flex flex-col items-center justify-center py-16 text-center">
-            <h2 className="text-lg font-medium">Found nothing</h2>
-
-            <p className="text-sm text-[var(--muted)] mt-2">
+          {!hasSearched ? (
+      <div className="flex flex-col items-center justify-center py-16 text-center">
+          <h2 className="text-lg font-medium">Search anything you'd like</h2>
+          <p className="text-sm text-[var(--muted)] mt-2">
+              Search across your videos, notes, and summaries.
+          </p>
+      </div>
+    ) : hasSearched && !loading && !hasResults ? (
+      <div className="flex flex-col items-center justify-center py-16 text-center">
+          <h2 className="text-lg font-medium">Found nothing</h2>
+          <p className="text-sm text-[var(--muted)] mt-2">
               Try searching with different keywords.
-            </p>
-          </div>
-        ) : (
-          <>
-            <VideoResults videos={results.videos} />
-            <NoteResults notes={results.notes} />
-            <SummaryResults summaries={results.summaries} />
-          </>
-        )}
+          </p>
+      </div>
+    ) : (
+      <>
+          <VideoResults videos={results.videos} />
+          <NoteResults notes={results.notes} />
+          <SummaryResults summaries={results.summaries} />
+      </>
+    )}
       </div>
     </section>
   );
