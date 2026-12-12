@@ -134,10 +134,6 @@ export default function HowItWorks() {
                 <div className="flex items-center gap-3 text-sm text-[var(--muted)]">
                   <Clock size={18} /> Video timestamps
                 </div>
-
-                <div className="flex items-center gap-3 text-sm text-[var(--muted)]">
-                  <Layers size={18} /> Flashcards
-                </div>
               </>
             )}
           </div>
