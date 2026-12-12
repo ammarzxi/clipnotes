@@ -12,8 +12,7 @@ export default function Hero() {
           </h1>
 
           <p className="text-[var(--muted)] mt-6 text-lg max-w-md">
-            Turn YouTube videos into organized notes, searchable knowledge and
-            flashcards.
+            Turn YouTube videos into organized notes and searchable knowledge.
           </p>
 
           <div className="flex items-center gap-6 mt-8">
