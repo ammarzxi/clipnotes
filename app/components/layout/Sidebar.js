@@ -23,7 +23,6 @@ const links = [
   { name: "Watch", href: "/watch", icon: Play },
   { name: "History", href: "/history", icon: Clock },
   { name: "Collections", href: "/collections", icon: Layers },
-  { name: "Flashcards", href: "/flashcards", icon: Layers2 },
 ];
 
 export default function Sidebar() {
