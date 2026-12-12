@@ -12,14 +12,6 @@ const features = [
     alt: "Studying and writing notes at a desk",
   },
   {
-    title: "Flashcards",
-    description:
-      "Turn important concepts into flashcards and test what you've learned whenever you want.",
-    image:
-      "https://images.unsplash.com/photo-1758611971270-89ce7ed506e1?auto=format&fit=crop&w=1400&q=85",
-    alt: "Student working on a laptop",
-  },
-  {
     title: "Collections",
     description:
       "Keep related videos together in collections so your learning stays organized.",
